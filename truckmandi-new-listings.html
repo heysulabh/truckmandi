@@ -238,11 +238,25 @@ const pick = (row, names) => {
   for (const n of names) { const v = m[n]; if (v !== undefined && String(v).trim() !== "") return String(v).trim(); }
   return "";
 };
+
+// Drive ki photo: pehle thumbnail link, fail hone par lh3 link (imgFail dekhein)
 function driveImg(u) {
   const m = u.match(/[-\w]{25,}/);
-  if (/drive\.google\.com|docs\.google\.com/.test(u) && m) return `https://lh3.googleusercontent.com/d/${m[0]}=w1000`;
+  if (/drive\.google\.com|docs\.google\.com/.test(u) && m) return `https://drive.google.com/thumbnail?id=${m[0]}&sz=w1000`;
   return u;
 }
+// Photo load na ho to: pehle lh3 try karega, usme bhi fail hua to photo chhupa dega
+function imgFail(el) {
+  const m = (el.dataset.id || el.src).match(/[-\w]{25,}/);
+  if (!el.dataset.f && m) {
+    el.dataset.f = 1;
+    el.dataset.id = m[0];
+    el.src = `https://lh3.googleusercontent.com/d/${m[0]}=w1000`;
+  } else {
+    el.style.display = "none";
+  }
+}
+
 const STATES = [
   ["Bihar", /bihar|patna|\bara\b|buxar|dehri|dumraon|gaya|gopalganj|madhepura|begusarai|muzaffarpur|samastipur|siwan|sonpur|barbigha/i],
   ["Uttar Pradesh", /uttar|\bu\.? ?p\b|utaar|agra|azamgarh|ballia|basti|bijnor|ganjdundwara|ghaziabad|ghazipur|gorakhpur|greater noida|hardoi|jhansi|kanpur|kaushambi|lucknow|meerut|saharanpur|shahjahanpur|sonbhadra|unnao|varanasi|ambedkar|dostpur/i],
@@ -329,14 +343,14 @@ function closeShare() { $("#shr").classList.remove("on"); if (!$("#modal").class
 
 /* ---------- list ---------- */
 function card(v, i) {
-  const img = v.photos[0] ? `<img src="${esc(v.photos[0])}" alt="${esc(v.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : "";
+  const img = v.photos[0] ? `<img src="${esc(v.photos[0])}" alt="${esc(v.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)">` : "";
   const meta = [v.year, v.km ? fmtKm(v.km) : "", v.owners ? v.owners + " Owner" : ""].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("");
   return `<article class="card ${v.verified ? "vf" : ""}">
     ${v.verified ? `<div class="vband">✔ Verified by Seller</div>` : ""}
     <div class="sell"><div class="av">${esc((v.seller || "S").trim().charAt(0).toUpperCase())}</div><b>${esc(v.seller)}</b></div>
     <div class="photo" data-open="${i}">${img}
       ${v.tyre ? `<span class="tag t-tyre">${esc(v.tyre)} Chakka</span>` : ""}
-      <span class="tag t-ver ${v.verified ? "ok" : ""}">${v.verified ? "✔ Verified" : "Unverified"}</span>
+      ${v.verified ? `<span class="tag t-ver ok">✔ Verified</span>` : ""}
       ${v.photos.length ? `<span class="tag t-ph">📷 ${v.photos.length}</span>` : ""}
     </div>
     <div class="body">
@@ -406,10 +420,10 @@ function detailHTML(v, inline) {
   const vmsg = who => `Namaste Truck Mandi, mujhe ${who} verification karwana hai.\nGaadi: ${v.title} ${v.year}\nSeller: ${v.seller}\nListing no: ${v.id}`;
   const rows = [["Model", v.year], ["Chali hui", v.km ? fmtKm(v.km) : ""], ["Chakka", v.tyre ? v.tyre + " Chakka" : ""], ["Body", v.body], ["Permit", v.permit], ["Owner", v.owners ? v.owners + " Owner" : ""], ["Fitness / Insurance", v.validity], ["Insurance", v.insurance], ["Fitness", v.fitness], ["Jagah", v.state]].filter(r => r[1]);
   const info = rows.map(([k, x]) => `<div><small>${k}</small><b>${esc(x)}</b></div>`).join("");
-  const thumbs = v.photos.length > 1 ? `<div class="thumbs">${v.photos.map((p, i) => `<img src="${esc(p)}" data-th="${i}" class="${i === 0 ? "on" : ""}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join("")}</div>` : "";
+  const thumbs = v.photos.length > 1 ? `<div class="thumbs">${v.photos.map((p, i) => `<img src="${esc(p)}" data-th="${i}" class="${i === 0 ? "on" : ""}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)">`).join("")}</div>` : "";
   return `
     ${inline ? "" : `<button class="x" aria-label="Band karein" data-close>✕</button>`}
-    <div class="gal"><img id="gimg" alt="${esc(v.title)}" referrerpolicy="no-referrer">
+    <div class="gal"><img id="gimg" alt="${esc(v.title)}" referrerpolicy="no-referrer" onerror="imgFail(this)">
       ${v.photos.length > 1 ? `<button class="nav l" data-nav="-1" aria-label="Pichhli photo">‹</button><button class="nav r" data-nav="1" aria-label="Agli photo">›</button>` : ""}
       <div class="dots" id="gdots"></div></div>${thumbs}
     <div class="det">
@@ -443,6 +457,7 @@ function openModal(i) {
 }
 function showPhoto() {
   const p = gv.photos, im = $("#gimg"); if (!im) return;
+  delete im.dataset.f;
   im.src = p.length ? p[gi] : "../truckmandi-logo.png";
   $("#gdots").textContent = p.length > 1 ? `${gi + 1} / ${p.length}` : "";
   document.querySelectorAll(".thumbs img").forEach((t, i) => t.classList.toggle("on", i === gi));
