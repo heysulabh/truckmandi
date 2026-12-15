@@ -240,7 +240,7 @@ const pick = (row, names) => {
 };
 function driveImg(u) {
   const m = u.match(/[-\w]{25,}/);
-  if (/drive\.google\.com|docs\.google\.com/.test(u) && m) return `https://drive.google.com/thumbnail?id=${m[0]}&sz=w1000`;
+  if (/drive\.google\.com|docs\.google\.com/.test(u) && m) return `https://lh3.googleusercontent.com/d/${m[0]}=w1000`;
   return u;
 }
 const STATES = [
