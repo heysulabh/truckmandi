@@ -72,6 +72,8 @@ input:focus,select:focus{border-color:var(--blue)}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
 .card:hover{transform:translateY(-3px);box-shadow:0 22px 40px -24px rgba(15,23,42,.5)}
+.card.vf{border:2px solid var(--ok);box-shadow:0 14px 30px -18px rgba(5,150,105,.6)}
+.vband{background:linear-gradient(90deg,#059669,#10b981);color:#fff;font-weight:800;font-size:12.5px;padding:6px 13px}
 .sell{display:flex;align-items:center;gap:9px;padding:10px 13px}
 .av{width:32px;height:32px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
 .sell b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -215,10 +217,10 @@ const EMBEDDED = [];
 
 <script>
 /* ====== SETTINGS — sirf yahan badlein ====== */
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzR_z6HToJmsCcUYWxf0-sYMKHttddtCEawYwU0lfc8t8vj1nvBsgMuKM0YV8P7w2HMDg/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxt3N7jAm9jWQEbz-DPfA0A4cFRGLF0HFbGpGbo3cqWqZSFGokMFRk0Pu6_l62Ioszy7g/exec";
 const SUPPORT = "7549437078";          // support number (10 digit)
 const SELLER_FEE = 199, BUYER_FEE = 999;
-const MODE = "free";               // "free" = Top 5 khule, baaki locked | "full" = sab khula (paid buyer)
+const MODE = "free";               // "free" = Verified khule, baaki locked | "paid" = buyer code se sab khula
 const PAY_UPI = "upi://pay?pa=Q777824552@ybl&pn=Truck%20Mandi&am=999&cu=INR&tn=Buyer%20Verification";
 /* =========================================== */
 
@@ -278,6 +280,7 @@ function normalize(r) {
     year: pick(r, ["modelyear", "year"]),
     state: cleanState(pick(r, ["statecity", "state", "city"])),
     body: pick(r, ["bodytype"]), permit: pick(r, ["permittype", "permit"]), owners: pick(r, ["ownercount", "owners"]),
+    validity: pick(r, ["fitnessinsurancevalidity"]),
     insurance: pick(r, ["insurancevalidity"]), fitness: pick(r, ["fitnessvalidity"]),
     desc: pick(r, ["vehicledescription", "description"]),
     verified: /^(yes|y|true|verified)$/i.test(pick(r, ["verified"])),
@@ -328,7 +331,8 @@ function closeShare() { $("#shr").classList.remove("on"); if (!$("#modal").class
 function card(v, i) {
   const img = v.photos[0] ? `<img src="${esc(v.photos[0])}" alt="${esc(v.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : "";
   const meta = [v.year, v.km ? fmtKm(v.km) : "", v.owners ? v.owners + " Owner" : ""].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("");
-  return `<article class="card">
+  return `<article class="card ${v.verified ? "vf" : ""}">
+    ${v.verified ? `<div class="vband">⭐ Verified Seller • Top Listing</div>` : ""}
     <div class="sell"><div class="av">${esc((v.seller || "S").trim().charAt(0).toUpperCase())}</div><b>${esc(v.seller)}</b></div>
     <div class="photo" data-open="${i}">${img}
       ${v.tyre ? `<span class="tag t-tyre">${esc(v.tyre)} Chakka</span>` : ""}
@@ -400,7 +404,7 @@ function fillFilters() {
 /* ---------- detail ---------- */
 function detailHTML(v, inline) {
   const vmsg = who => `Namaste Truck Mandi, mujhe ${who} verification karwana hai.\nGaadi: ${v.title} ${v.year}\nSeller: ${v.seller}\nListing no: ${v.id}`;
-  const rows = [["Model", v.year], ["Chali hui", v.km ? fmtKm(v.km) : ""], ["Chakka", v.tyre ? v.tyre + " Chakka" : ""], ["Body", v.body], ["Permit", v.permit], ["Owner", v.owners ? v.owners + " Owner" : ""], ["Insurance", v.insurance], ["Fitness", v.fitness], ["Jagah", v.state]].filter(r => r[1]);
+  const rows = [["Model", v.year], ["Chali hui", v.km ? fmtKm(v.km) : ""], ["Chakka", v.tyre ? v.tyre + " Chakka" : ""], ["Body", v.body], ["Permit", v.permit], ["Owner", v.owners ? v.owners + " Owner" : ""], ["Fitness / Insurance", v.validity], ["Insurance", v.insurance], ["Fitness", v.fitness], ["Jagah", v.state]].filter(r => r[1]);
   const info = rows.map(([k, x]) => `<div><small>${k}</small><b>${esc(x)}</b></div>`).join("");
   const thumbs = v.photos.length > 1 ? `<div class="thumbs">${v.photos.map((p, i) => `<img src="${esc(p)}" data-th="${i}" class="${i === 0 ? "on" : ""}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join("")}</div>` : "";
   return `
