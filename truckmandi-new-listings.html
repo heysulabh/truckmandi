@@ -3,164 +3,188 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Truck Mandi — Bikau Gaadi Listings (Direct Owner)</title>
-<meta name="description" content="Auto, Pickup, Truck, Tractor, JCB — seedhe malik se gaadi dekhein. 0% Brokerage. Truck Mandi.">
+<title>Truck Mandi | Bikau Gaadi Listings (Direct Owner)</title>
+<meta name="description" content="Auto, Pickup, Truck, Tractor, JCB: seedhe malik se gaadi dekhein. 0% Brokerage. Truck Mandi.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Truck Mandi — Bikau Gaadi Listings">
+<meta property="og:title" content="Truck Mandi | Bikau Gaadi Listings">
 <meta property="og:description" content="Photo, rate aur details dekhein. Seedhe malik se, 0% Brokerage.">
 <meta property="og:image" content="https://raw.githubusercontent.com/heysulabh/truckmandi/main/truckmandi-logo.png">
 <link rel="icon" href="../truckmandi-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-:root{--rose:#e11d48;--rose2:#fb7185;--blue:#1d4ed8;--blue2:#60a5fa;--ink:#0f172a;--bg:#f1f5f9;--line:#e2e8f0;--mute:#64748b;--ok:#059669;--wa:#25D366;--amber:#f59e0b;--grad:linear-gradient(135deg,#e11d48,#1d4ed8)}
+:root{--navy:#102746;--navy2:#183b63;--orange:#f47721;--orange2:#df6416;--ink:#172b45;--muted:#65758a;--line:#e4eaf0;--soft:#f5f8fb;--green:#128c4a;--wa:#25D366;--ok:#20a765;--amber:#facc15;--shadow:0 12px 30px -18px rgba(16,39,70,.35)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font:15px/1.5 Inter,'Noto Sans Devanagari',system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:84px;-webkit-font-smoothing:antialiased}
+body{font:15px/1.5 Inter,'Noto Sans Devanagari',system-ui,sans-serif;background:var(--soft);color:var(--ink);padding-bottom:84px;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+.wrap{width:min(1160px,calc(100% - 32px));margin:0 auto}
 
-/* header */
-header{position:sticky;top:0;z-index:30;background:#0b1220;border-bottom:4px solid transparent;border-image:var(--grad) 1;padding:9px 0}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
-.brand img{width:44px;height:44px;border-radius:12px;background:#fff;padding:3px;object-fit:contain}
-.brand b{font-size:22px;font-weight:900;letter-spacing:.3px;line-height:1}
-.brand b i{font-style:normal;color:var(--rose2)}.brand b em{font-style:normal;color:var(--blue2)}
-.brand small{display:block;font-size:10.5px;font-weight:600;color:#94a3b8;letter-spacing:.3px;margin-top:2px}
+/* topline + header */
+.topline{background:var(--navy);color:#dce6f1;font-size:12px;padding:8px 0}
+.topline .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topline strong{color:#fff}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--navy)}
+.brand img{width:48px;height:48px;object-fit:contain;border-radius:10px;background:#fff}
+.brand-name{font-size:21px;font-weight:800;letter-spacing:-.6px;line-height:1.1}
+.brand-name span{color:var(--orange)}
+.brand-sub{font-size:10.5px;color:var(--muted);font-weight:600;margin-top:3px}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;padding:12px 16px;font:700 15px Inter,sans-serif;color:#fff;background:var(--grad);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s,opacity .15s}
-.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px -8px rgba(29,78,216,.55)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:11px 16px;font:700 14px Inter,'Noto Sans Devanagari',sans-serif;color:#fff;background:var(--orange);text-decoration:none;cursor:pointer;transition:background .15s,transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{background:var(--orange2);transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(244,119,33,.8)}
 .btn:active{transform:none}
-.btn.amber{background:var(--amber);color:#111827}
-.btn.green{background:var(--ok)}
-.btn.wa{background:var(--wa);color:#06361a}
-.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-.btn.ghost:hover{border-color:var(--blue);box-shadow:none}
-.btn.sm{padding:9px 13px;font-size:14px}
+.btn.navy{background:var(--navy)}.btn.navy:hover{background:var(--navy2);box-shadow:0 8px 18px -10px rgba(16,39,70,.8)}
+.btn.wa{background:var(--wa);color:#073b1b}.btn.wa:hover{background:#1fb855;box-shadow:0 8px 18px -10px rgba(37,211,102,.8)}
+.btn.green{background:var(--green)}.btn.green:hover{background:#0e7a3f}
+.btn.amber{background:var(--amber);color:var(--navy)}.btn.amber:hover{background:#eab308}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid #d3dde8}.btn.ghost:hover{border-color:var(--navy2);box-shadow:none;background:#fff}
+.btn.sm{padding:8px 13px;font-size:13px}
 .btn.full{width:100%}
-.btn:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
 
 /* hero */
-.hero{background:radial-gradient(900px 300px at 85% -20%,rgba(29,78,216,.55),transparent),radial-gradient(700px 280px at 0% 0%,rgba(225,29,72,.35),transparent),#0b1220;color:#fff;padding:26px 0 70px}
-.hero h1{font-size:clamp(26px,5vw,42px);line-height:1.12;font-weight:900;letter-spacing:-.5px;max-width:720px}
-.hero h1 span{background:linear-gradient(90deg,#fb7185,#fbbf24,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:#cbd5e1;margin-top:8px;max-width:620px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.pills span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700}
-.usp{margin-top:16px;max-width:720px;border:2px solid rgba(251,191,36,.6);background:linear-gradient(90deg,rgba(251,191,36,.18),rgba(251,191,36,.06));border-radius:16px;padding:13px 15px}
-.usp b{color:#fcd34d;display:block;font-size:15px}
-.usp span{font-size:13px;color:#e2e8f0}
+.hero{background:linear-gradient(120deg,#0d2240 0%,#102746 55%,#183b63 100%);color:#fff;padding:40px 0 78px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(244,119,33,.12)}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:30px;padding:6px 12px;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.eyebrow i{color:var(--orange)}
+.hero h1{font-size:clamp(26px,4.4vw,40px);line-height:1.15;font-weight:800;letter-spacing:-1px;margin:14px 0 10px;max-width:720px}
+.hero h1 span{color:var(--orange)}
+.hero p{color:#c3d0df;max-width:640px;font-size:15px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pills span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:6px 11px;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.pills i{color:var(--orange)}
+.usp{margin-top:20px;max-width:720px;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.45);border-left:4px solid var(--amber);border-radius:12px;padding:14px 16px}
+.usp b{display:block;color:#fde68a;font-size:15px;font-weight:800}
+.usp span{display:block;font-size:13px;color:#dbe4ef;margin-top:4px}
 
 /* tools */
-.tools{margin-top:-46px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -22px rgba(15,23,42,.45);padding:14px;position:relative;z-index:2}
+.tools{margin-top:-44px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px;position:relative;z-index:2}
 .search{position:relative}
+.search i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
 .search input{padding-left:42px}
-.search:before{content:"🔍";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px}
-input,select{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:500 15px Inter,sans-serif;color:var(--ink)}
-input:focus,select:focus{border-color:var(--blue)}
+input,select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:500 14.5px Inter,'Noto Sans Devanagari',sans-serif;color:var(--ink)}
+input:focus,select:focus{border-color:var(--navy2)}
 .selects{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 2px;scrollbar-width:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:700 13.5px Inter,sans-serif;color:#334155;cursor:pointer;white-space:nowrap}
-.chip.on{background:var(--grad);border-color:transparent;color:#fff}
-.chip em{font-style:normal;opacity:.7;font-weight:600;margin-left:3px}
-.count{color:var(--mute);font-size:13.5px;font-weight:600;margin:18px 2px 10px}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:700 13px Inter,'Noto Sans Devanagari',sans-serif;color:#334155;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.chip:hover{border-color:#f5b17e}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip em{font-style:normal;font-weight:700;font-size:11px;background:#eef2f7;color:var(--navy);border-radius:999px;padding:1px 7px}
+.chip.on em{background:rgba(255,255,255,.18);color:#fff}
+
+.count{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13.5px;font-weight:600;margin:22px 2px 12px}
+.count b{color:var(--navy)}
 
 /* cards */
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
-.card:hover{transform:translateY(-3px);box-shadow:0 22px 40px -24px rgba(15,23,42,.5)}
-.card.vf{border:2px solid var(--ok);box-shadow:0 14px 30px -18px rgba(5,150,105,.6)}
-.vband{background:linear-gradient(90deg,#059669,#10b981);color:#fff;font-weight:800;font-size:12.5px;padding:6px 13px}
-.sell{display:flex;align-items:center;gap:9px;padding:10px 13px}
-.av{width:32px;height:32px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
-.sell b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.photo{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#e2e8f0,#cbd5e1);cursor:pointer;overflow:hidden}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 34px -22px rgba(16,39,70,.45);border-color:#d3dde8}
+.card.vf{border-color:#9fdcbf}
+.vband{background:#ecfdf5;color:var(--ok);font-weight:700;font-size:12px;padding:6px 13px;display:flex;align-items:center;gap:7px;border-bottom:1px solid #d1f2e1}
+.sell{display:flex;align-items:center;gap:9px;padding:11px 13px 0}
+.av{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px;flex:0 0 auto}
+.sell b{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.photo{position:relative;aspect-ratio:4/3;background:#e6ecf2;cursor:pointer;overflow:hidden;margin:10px 13px 0;border-radius:10px}
 .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
 .card:hover .photo img{transform:scale(1.04)}
-.tag{position:absolute;padding:5px 10px;border-radius:999px;font-weight:700;font-size:12px;color:#fff;backdrop-filter:blur(4px)}
-.t-tyre{top:10px;left:10px;background:rgba(29,78,216,.92)}
-.t-ver{top:10px;right:10px;background:rgba(71,85,105,.9)}
-.t-ver.ok{background:rgba(5,150,105,.95)}
-.t-ph{bottom:10px;right:10px;background:rgba(15,23,42,.7)}
-.body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:8px;flex:1}
-.body h3{font-size:19px;line-height:1.2;font-weight:800}
+.tag{position:absolute;padding:4px 9px;border-radius:7px;font-weight:700;font-size:11.5px;color:#fff;background:rgba(16,39,70,.85)}
+.t-tyre{top:8px;left:8px}
+.t-ver{top:8px;right:8px;background:rgba(71,85,105,.88)}
+.t-ver.ok{background:rgba(32,167,101,.95)}
+.t-ph{bottom:8px;right:8px;background:rgba(16,39,70,.75)}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{font-size:17px;line-height:1.25;font-weight:800;color:var(--navy)}
 .meta{display:flex;flex-wrap:wrap;gap:6px}
-.meta span{background:#f1f5f9;border-radius:8px;padding:3px 9px;font-size:12.5px;font-weight:600;color:#475569}
+.meta span{background:#f1f5f9;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:600;color:#475569}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
-.price{font-size:26px;font-weight:900;color:var(--blue);letter-spacing:-.5px}
-.state{font-size:12.5px;font-weight:700;color:var(--rose);background:#fff1f2;border-radius:999px;padding:4px 10px;white-space:nowrap}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:6px}
+.price{font-size:23px;font-weight:800;color:var(--navy);letter-spacing:-.4px}
+.price.ask{font-size:15px;color:var(--muted);font-weight:700}
+.state{font-size:12px;font-weight:700;color:#475569;background:#f1f5f9;border-radius:6px;padding:4px 8px;white-space:nowrap}
+.state i{color:var(--orange);margin-right:4px}
+.acts{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin-top:auto;padding-top:8px}
 .acts .full{grid-column:1/-1}
-.more{text-align:center;margin:22px 0}
-.empty{text-align:center;padding:46px 10px;color:var(--mute);background:#fff;border-radius:18px;border:1px dashed #cbd5e1;grid-column:1/-1}
-.empty .btn{margin-top:12px}
-.sk{height:380px;border-radius:18px;background:linear-gradient(90deg,#e2e8f0 25%,#f1f5f9 37%,#e2e8f0 63%);background-size:400% 100%;animation:sh 1.3s infinite}
+.more{text-align:center;margin:24px 0}
+.empty{text-align:center;padding:48px 14px;color:var(--muted);background:#fff;border-radius:14px;border:1px dashed #cbd5e1;grid-column:1/-1}
+.empty .btn{margin-top:14px}
+.sk{height:360px;border-radius:14px;background:linear-gradient(90deg,#e6ecf2 25%,#f4f7fa 37%,#e6ecf2 63%);background-size:400% 100%;animation:sh 1.3s infinite}
 @keyframes sh{0%{background-position:100% 50%}100%{background-position:0 50%}}
 
 /* single vehicle */
-.single{max-width:640px;margin:-46px auto 0;position:relative;z-index:2}
-.sbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-weight:700;font-size:13.5px}
-.sbar a{color:var(--blue);text-decoration:none;white-space:nowrap}
+.single{max-width:640px;margin:-44px auto 0;position:relative;z-index:2}
+.sbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:700;font-size:13.5px;color:var(--navy)}
+.sbar a{color:var(--orange);text-decoration:none;white-space:nowrap}
 
-/* modal + sheet */
-.modal{position:fixed;inset:0;z-index:50;background:rgba(2,6,23,.65);backdrop-filter:blur(3px);display:none;overflow:auto;padding:14px}
+/* modal + sheets */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,22,40,.7);backdrop-filter:blur(3px);display:none;overflow:auto;padding:16px}
 .modal.on{display:block}
-.sheet{max-width:620px;margin:0 auto;background:#fff;border-radius:20px;position:relative;overflow:hidden;border:1px solid var(--line)}
-.x{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(15,23,42,.85);color:#fff;font-size:20px;cursor:pointer}
-.gal{position:relative;aspect-ratio:4/3;background:#0f172a}
+.sheet{max-width:620px;margin:0 auto;background:#fff;border-radius:16px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.x{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:rgba(16,39,70,.88);color:#fff;font-size:16px;cursor:pointer}
+.gal{position:relative;aspect-ratio:4/3;background:#0b1626}
 .gal img{width:100%;height:100%;object-fit:contain}
-.nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(15,23,42,.65);color:#fff;font-size:22px;cursor:pointer}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(16,39,70,.7);color:#fff;font-size:20px;cursor:pointer}
 .nav.l{left:8px}.nav.r{right:8px}
-.dots{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#fff;font-size:12.5px;font-weight:600}
-.thumbs{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#0f172a}
-.thumbs img{width:62px;height:46px;object-fit:cover;border-radius:8px;opacity:.55;cursor:pointer;border:2px solid transparent;flex:0 0 auto}
-.thumbs img.on{opacity:1;border-color:var(--blue2)}
-.det{padding:16px}
-.det h2{font-size:26px;font-weight:900;line-height:1.15;margin-top:6px}
-.det .price{display:block;margin:6px 0 12px}
+.dots{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#fff;font-size:12px;font-weight:600}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#0b1626}
+.thumbs img{width:60px;height:45px;object-fit:cover;border-radius:6px;opacity:.55;cursor:pointer;border:2px solid transparent;flex:0 0 auto}
+.thumbs img.on{opacity:1;border-color:var(--orange)}
+.det{padding:18px}
+.det h2{font-size:24px;font-weight:800;line-height:1.2;color:var(--navy);margin-top:8px}
+.det .price{display:block;margin:8px 0 12px}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.info div{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:8px 11px}
-.info small{display:block;color:var(--mute);font-size:11.5px;font-weight:600}
-.info b{font-size:14px}
-.desc{margin:6px 0 12px;color:#334155;white-space:pre-line}
-.box{border-radius:14px;padding:12px 13px;margin:10px 0;font-size:14px}
-.box p{margin-bottom:8px}
-.box.sellb{background:#fff1f2;border:1.5px solid #fecdd3}
-.box.buy{background:#eff6ff;border:1.5px solid #bfdbfe}
-.box.okb{background:#ecfdf5;border:1.5px solid #a7f3d0;font-weight:700}
-.bpts{list-style:none;padding:0;display:grid;gap:3px;margin:0 0 10px;font-weight:500}
-.bpts li:before{content:'✅ '}
+.info div{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+.info small{display:block;color:var(--muted);font-size:11.5px;font-weight:600}
+.info b{font-size:14px;color:var(--navy)}
+.desc{margin:6px 0 12px;color:#334155;white-space:pre-line;font-size:14px}
+.box{border-radius:12px;padding:13px 14px;margin:10px 0;font-size:14px}
+.box p{margin-bottom:9px}
+.box.sellb{background:#fff7ed;border:1px solid #fed7aa}
+.box.buy{background:#f0f6ff;border:1px solid #c7dbf7}
+.box.okb{background:#ecfdf5;border:1px solid #a7f3d0;font-weight:700;color:var(--green)}
+.bpts{list-style:none;padding:0;display:grid;gap:4px;margin:0 0 10px;font-weight:500;font-size:13.5px}
+.bpts li:before{content:'\2713  ';color:var(--ok);font-weight:800}
 .shr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 
-/* pay + share sheets */
-.psheet{max-width:440px;margin:0 auto;background:#fff;border-radius:20px;position:relative;padding:20px 16px 18px;border:1px solid var(--line)}
-.psheet h2{font-size:26px;font-weight:900;padding-right:44px;line-height:1.1}
-.amt{display:inline-block;margin-top:8px;background:var(--grad);color:#fff;border-radius:10px;padding:5px 13px;font-weight:800;font-size:18px}
+.psheet{max-width:440px;margin:0 auto;background:#fff;border-radius:16px;position:relative;padding:22px 18px 20px;border:1px solid var(--line)}
+.psheet h2{font-size:23px;font-weight:800;color:var(--navy);padding-right:40px;line-height:1.15}
+.amt{display:inline-block;margin-top:8px;background:var(--navy);color:#fff;border-radius:8px;padding:5px 12px;font-weight:800;font-size:16px}
 .pts{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
-.pts li{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px}
+.pts li{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:600;font-size:13.5px;display:flex;gap:9px;align-items:flex-start}
+.pts li i{color:var(--ok);margin-top:3px}
 .qr{text-align:center;margin:12px 0}
-.qr img{width:100%;max-width:280px;border:2px solid var(--line);border-radius:14px;background:#fff}
-.qr p{color:var(--mute);font-size:13px;margin-top:6px}
+.qr img{width:100%;max-width:260px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.qr p{color:var(--muted);font-size:13px;margin-top:6px}
 .psheet .btn{width:100%;margin-top:8px}
-.urlbox{margin:12px 0 4px;font-size:13px;color:#334155;background:#f1f5f9;border-radius:10px;padding:9px 11px;word-break:break-all}
-.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;max-width:480px;margin:0 auto;display:grid;gap:10px}
-.panel h2{font-size:24px;font-weight:900}
+.urlbox{margin:12px 0 4px;font-size:13px;color:#334155;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:9px 11px;word-break:break-all}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;max-width:480px;margin:18px auto 0;display:grid;gap:10px;box-shadow:var(--shadow)}
+.panel h2{font-size:22px;font-weight:800;color:var(--navy)}
 
-/* support bar + toast */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:#0b1220;padding:10px 14px;display:flex;gap:8px;justify-content:center;border-top:3px solid transparent;border-image:var(--grad) 1}
+/* bottom support bar + toast */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--navy);padding:10px 14px;display:flex;gap:8px;justify-content:center;border-top:3px solid var(--orange)}
 .bar .btn{flex:1;max-width:340px}
-#toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:80}
+#toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:80;box-shadow:var(--shadow)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:560px){.selects{grid-template-columns:1fr 1fr}.selects select:last-child{grid-column:1/-1}.brand small{display:none}}
+@media(max-width:700px){
+  .topline .wrap{justify-content:center;text-align:center}.topline .optional{display:none}
+  header .wrap{height:64px}.brand img{width:42px;height:42px}.brand-name{font-size:18px}.brand-sub{display:none}
+  .hero{padding:30px 0 70px}
+  .selects{grid-template-columns:1fr 1fr}.selects select:last-child{grid-column:1/-1}
+  .grid{grid-template-columns:1fr}
+  .info{grid-template-columns:1fr}
+  .usp span{font-size:12.5px}
+}
 </style>
 </head>
 <body>
 
 <!-- ============================================================
-  DATA — purani file se ye 2 lines yahan paste karein (poori line copy karein):
+  DATA: purani file se ye 2 lines yahan paste karein (poori line copy karein):
     1)  const PAY_QR = "data:image/png;base64,....";
     2)  const EMBEDDED = [ ... ];
   Inhe paste na karein to bhi site chalegi (live list Google Sheet se aayegi),
@@ -171,25 +195,38 @@ const PAY_QR = "";
 const EMBEDDED = [];
 </script>
 
+<div class="topline"><div class="wrap"><span><i class="fa-solid fa-building-shield"></i> <strong>Govt. of India (MCA) Registered Company</strong><span class="optional"> · MAALASU TRUCK INDIA PRIVATE LIMITED</span></span><span><i class="fa-solid fa-location-dot"></i> Patna, Bihar – 800006<span class="optional"> · 0% Brokerage</span></span></div></div>
+
 <header>
   <div class="wrap">
-    <a class="brand" href="./"><img src="../truckmandi-logo.png" alt="Truck Mandi logo"><div><b><i>TRUCK</i> <em>MANDI</em></b><small>truckmandi.online • Direct Owner</small></div></a>
-    <a class="btn sm" id="hdrCall" href="#">📞 <span id="hdrNum"></span></a>
+    <a class="brand" href="./">
+      <img src="../truckmandi-logo.png" alt="Truck Mandi logo">
+      <div><div class="brand-name">TRUCK <span>MANDI</span></div><div class="brand-sub">truckmandi.online · Direct Owner Listings</div></div>
+    </a>
+    <a class="btn sm" id="hdrCall" href="#"><i class="fa-solid fa-phone"></i> <span id="hdrNum"></span></a>
   </div>
 </header>
 
 <section class="hero">
   <div class="wrap">
+    <div class="eyebrow"><i class="fa-solid fa-truck-fast"></i> Live Listings</div>
     <h1>Bikau gaadiyan, <span>seedhe malik se</span></h1>
-    <p>Photo dekhein, rate dekhein aur owner ko seedha call karein. Auto, Pickup, Truck, Tractor, JCB — sab ek jagah.</p>
-    <div class="pills"><span>✅ 0% Brokerage</span><span>👤 Direct Owner</span><span>🏛️ Govt. Registered Company</span></div>
-    <div class="usp"><b>🤝 Gaadi bikne / khareedne tak Truck Mandi aapke saath!</b><span>Negotiation, Finance aur Paperwork me poori madad — Verified customers ke liye.</span></div>
+    <p>Photo dekhein, rate dekhein aur owner se seedha baat karein. Auto, Pickup, Truck, Tractor aur JCB, sab ek jagah.</p>
+    <div class="pills">
+      <span><i class="fa-solid fa-percent"></i> 0% Brokerage</span>
+      <span><i class="fa-solid fa-user-check"></i> Direct Owner</span>
+      <span><i class="fa-solid fa-building-shield"></i> Govt. Registered Company</span>
+    </div>
+    <div class="usp">
+      <b>Gaadi bikne aur khareedne tak, Truck Mandi aapke saath hai</b>
+      <span>Negotiation, Finance aur Paperwork mein poori madad. Sirf Verified customers ke liye.</span>
+    </div>
   </div>
 </section>
 
 <main class="wrap">
   <section class="tools">
-    <div class="search"><input id="q" type="search" placeholder="Gaadi, brand, seller ya sheher khojein" aria-label="Search"></div>
+    <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="q" type="search" placeholder="Gaadi, brand, seller ya sheher khojein" aria-label="Search"></div>
     <div class="chips" id="typeChips" role="tablist" aria-label="Gaadi ka type"></div>
     <div class="selects">
       <select id="fType" aria-label="Chakka"><option value="">Sabhi chakka</option></select>
@@ -202,12 +239,12 @@ const EMBEDDED = [];
 
   <div class="count" id="count"></div>
   <section id="list" class="grid"></section>
-  <div class="more" id="more" style="display:none"><button class="btn ghost" id="moreBtn">Aur gaadiyan dekhein ↓</button></div>
+  <div class="more" id="more" style="display:none"><button class="btn ghost" id="moreBtn">Aur gaadiyan dekhein</button></div>
 </main>
 
 <div class="bar">
-  <a class="btn wa" id="barWa" href="#" target="_blank" rel="noopener">💬 WhatsApp Support</a>
-  <a class="btn" id="barCall" href="#">📞 Support Call</a>
+  <a class="btn wa" id="barWa" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp Support</a>
+  <a class="btn navy" id="barCall" href="#" style="border:1px solid rgba(255,255,255,.25)"><i class="fa-solid fa-phone"></i> Support Call</a>
 </div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
@@ -216,13 +253,13 @@ const EMBEDDED = [];
 <div id="toast" role="status"></div>
 
 <script>
-/* ====== SETTINGS — sirf yahan badlein ====== */
+/* ====== SETTINGS: sirf yahan badlein ====== */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxt3N7jAm9jWQEbz-DPfA0A4cFRGLF0HFbGpGbo3cqWqZSFGokMFRk0Pu6_l62Ioszy7g/exec";
 const SUPPORT = "7549437078";          // support number (10 digit)
 const SELLER_FEE = 199, BUYER_FEE = 999;
 const MODE = "free";               // "free" = Verified khule, baaki locked | "paid" = buyer code se sab khula
 const PAY_UPI = "upi://pay?pa=Q777824552@ybl&pn=Truck%20Mandi&am=999&cu=INR&tn=Buyer%20Verification";
-/* =========================================== */
+/* ========================================== */
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -261,7 +298,7 @@ const STATES = [
   ["Himachal Pradesh", /himachal|solan/i]
 ];
 const cleanState = s => { for (const [n, re] of STATES) if (re.test(s)) return n; return s; };
-const CATS = [["Auto", "🛺", /auto|rickshaw|toto|tempo/i], ["Pickup", "🛻", /pickup/i], ["Truck", "🚛", /truck/i], ["Tractor", "🚜", /tractor/i], ["JCB / Machinery", "🏗️", /jcb|construction|excavator|machin/i], ["Bus", "🚌", /bus/i]];
+const CATS = [["Auto", "fa-solid fa-van-shuttle", /auto|rickshaw|toto|tempo/i], ["Pickup", "fa-solid fa-truck-pickup", /pickup/i], ["Truck", "fa-solid fa-truck", /truck/i], ["Tractor", "fa-solid fa-tractor", /tractor/i], ["JCB / Machinery", "fa-solid fa-trowel-bricks", /jcb|construction|excavator|machin/i], ["Bus", "fa-solid fa-bus", /bus/i]];
 const catOf = t => { for (const [n, , re] of CATS) if (re.test(t)) return n; return "Other"; };
 
 function normalize(r) {
@@ -302,7 +339,7 @@ function shareText(v) {
 }
 function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2200); }
 function copyText(txt) {
-  const done = () => toast("✅ Link copy ho gaya");
+  const done = () => toast("Link copy ho gaya");
   if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt).then(done, () => fallbackCopy(txt, done));
   fallbackCopy(txt, done);
 }
@@ -314,15 +351,15 @@ function shareVehicle(id) {
   const v = findV(id); if (!v) return;
   const url = shareUrl(v), text = shareText(v);
   if (navigator.share && matchMedia("(pointer:coarse)").matches) {
-    return navigator.share({ title: v.title + " — Truck Mandi", text, url }).catch(() => {});
+    return navigator.share({ title: v.title + " | Truck Mandi", text, url }).catch(() => {});
   }
   $("#shsheet").innerHTML = `
-    <button class="x" aria-label="Band karein" data-shclose>✕</button>
+    <button class="x" aria-label="Band karein" data-shclose><i class="fa-solid fa-xmark"></i></button>
     <h2>Gaadi share karein</h2>
-    <p style="color:var(--mute);margin-top:6px">Is link par sirf yahi gaadi dikhegi.</p>
+    <p style="color:var(--muted);margin-top:6px">Is link par sirf yahi gaadi dikhegi.</p>
     <div class="urlbox">${esc(url)}</div>
-    <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text + "\n" + url)}">💬 WhatsApp par bhejein</a>
-    <button class="btn ghost" data-copy="${esc(url)}">🔗 Link copy karein</button>`;
+    <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text + "\n" + url)}"><i class="fa-brands fa-whatsapp"></i> WhatsApp par bhejein</a>
+    <button class="btn ghost" data-copy="${esc(url)}"><i class="fa-solid fa-link"></i> Link copy karein</button>`;
   $("#shr").classList.add("on"); document.body.style.overflow = "hidden";
 }
 function closeShare() { $("#shr").classList.remove("on"); if (!$("#modal").classList.contains("on")) document.body.style.overflow = ""; }
@@ -332,21 +369,21 @@ function card(v, i) {
   const img = v.photos[0] ? `<img src="${esc(v.photos[0])}" alt="${esc(v.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : "";
   const meta = [v.year, v.km ? fmtKm(v.km) : "", v.owners ? v.owners + " Owner" : ""].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("");
   return `<article class="card ${v.verified ? "vf" : ""}">
-    ${v.verified ? `<div class="vband">⭐ Verified Seller • Top Listing</div>` : ""}
+    ${v.verified ? `<div class="vband"><i class="fa-solid fa-circle-check"></i> Verified Seller</div>` : ""}
     <div class="sell"><div class="av">${esc((v.seller || "S").trim().charAt(0).toUpperCase())}</div><b>${esc(v.seller)}</b></div>
     <div class="photo" data-open="${i}">${img}
       ${v.tyre ? `<span class="tag t-tyre">${esc(v.tyre)} Chakka</span>` : ""}
-      <span class="tag t-ver ${v.verified ? "ok" : ""}">${v.verified ? "✔ Verified" : "Unverified"}</span>
-      ${v.photos.length ? `<span class="tag t-ph">📷 ${v.photos.length}</span>` : ""}
+      <span class="tag t-ver ${v.verified ? "ok" : ""}">${v.verified ? "Verified" : "Unverified"}</span>
+      ${v.photos.length ? `<span class="tag t-ph"><i class="fa-solid fa-camera"></i> ${v.photos.length}</span>` : ""}
     </div>
     <div class="body">
       <h3>${esc(v.title)}</h3>
       <div class="meta">${meta}</div>
-      <div class="row">${v.locked ? `<button class="btn amber sm" data-pay="${esc(v.id)}">🔒 Rate Dekhein</button>` : `<span class="price">${v.price ? inr(v.price) : "Rate puchhein"}</span>`}${v.state ? `<span class="state">📍 ${esc(v.state)}</span>` : ""}</div>
+      <div class="row">${v.locked ? `<button class="btn amber sm" data-pay="${esc(v.id)}"><i class="fa-solid fa-lock"></i> Rate Dekhein</button>` : `<span class="price ${v.price ? "" : "ask"}">${v.price ? inr(v.price) : "Rate puchhein"}</span>`}${v.state ? `<span class="state"><i class="fa-solid fa-location-dot"></i>${esc(v.state)}</span>` : ""}</div>
       <div class="acts">
-        ${v.locked ? `<button class="btn full" data-pay="${esc(v.id)}">📞 Call Owner</button>` : `<a class="btn full" href="tel:+91${v.phone}">📞 Call Owner</a>`}
+        ${v.locked ? `<button class="btn full" data-pay="${esc(v.id)}"><i class="fa-solid fa-phone"></i> Call Owner</button>` : `<a class="btn full" href="tel:+91${v.phone}"><i class="fa-solid fa-phone"></i> Call Owner</a>`}
         <button class="btn ghost sm" data-open="${i}">Details</button>
-        <button class="btn ghost sm" data-share="${esc(v.id)}">📤 Share</button>
+        <button class="btn ghost sm" data-share="${esc(v.id)}" aria-label="Share"><i class="fa-solid fa-share-nodes"></i></button>
       </div>
     </div>
   </article>`;
@@ -354,9 +391,12 @@ function card(v, i) {
 
 function drawChips() {
   const counts = {}; ALL.forEach(v => counts[v.cat] = (counts[v.cat] || 0) + 1);
-  const mk = (n, label) => `<button class="chip ${CATSEL === n ? "on" : ""}" data-cat="${esc(n)}">${label}<em>${n ? counts[n] : ALL.length}</em></button>`;
+  const mk = (n, icon, label) => `<button class="chip ${CATSEL === n ? "on" : ""}" data-cat="${esc(n)}">${icon ? `<i class="${icon}"></i>` : ""}${label}<em>${n ? counts[n] : ALL.length}</em></button>`;
   const names = [...CATS.map(c => c[0]), "Other"].filter(n => counts[n]);
-  $("#typeChips").innerHTML = mk("", "Sabhi") + names.map(n => mk(n, ((CATS.find(c => c[0] === n) || [, "🚚"])[1]) + " " + n)).join("");
+  $("#typeChips").innerHTML = mk("", "fa-solid fa-table-cells-large", "Sabhi") + names.map(n => {
+    const c = CATS.find(x => x[0] === n);
+    return mk(n, c ? c[1] : "fa-solid fa-truck", n);
+  }).join("");
 }
 
 function render() {
@@ -367,13 +407,13 @@ function render() {
   if (so === "low") VIEW.sort((a, b) => (a.price || 9e15) - (b.price || 9e15));
   if (so === "high") VIEW.sort((a, b) => b.price - a.price);
   if (so === "km") VIEW.sort((a, b) => (a.km || 9e15) - (b.km || 9e15));
-  $("#count").textContent = `${VIEW.length} gaadiyan mili`;
+  $("#count").innerHTML = `<span><b>${VIEW.length}</b> gaadiyan mili</span>`;
   shown = PAGE; drawList();
 }
 function drawList() {
   $("#list").className = "grid";
   const items = VIEW.slice(0, shown);
-  $("#list").innerHTML = items.length ? items.map(card).join("") : `<div class="empty">Koi gaadi nahi mili. Filter badal kar dekhein.</div>`;
+  $("#list").innerHTML = items.length ? items.map(card).join("") : `<div class="empty"><i class="fa-solid fa-magnifying-glass" style="font-size:22px;color:#94a3b8"></i><p style="margin-top:8px">Koi gaadi nahi mili. Filter badal kar dekhein.</p></div>`;
   $("#more").style.display = VIEW.length > shown ? "" : "none";
 }
 function skeleton() { $("#list").className = "grid"; $("#list").innerHTML = '<div class="sk"></div>'.repeat(6); }
@@ -385,14 +425,14 @@ function renderSingle() {
   if (!v) {
     if (!LOADED) return skeleton();
     $("#list").className = "single";
-    $("#list").innerHTML = `<div class="empty">Yeh gaadi ab available nahi hai ya link galat hai.<br><a class="btn" href="${BASE}">Saari gaadiyan dekhein</a></div>`;
+    $("#list").innerHTML = `<div class="empty"><p>Yeh gaadi ab available nahi hai ya link galat hai.</p><a class="btn" href="${BASE}">Saari gaadiyan dekhein</a></div>`;
     return;
   }
   gv = v; gi = 0; VIEW = [v];
   $("#list").className = "single";
-  $("#list").innerHTML = `<div class="sbar"><span>📌 Aap ek gaadi dekh rahe hain</span><a href="${BASE}">Saari gaadiyan dekhein →</a></div><div class="sheet">${detailHTML(v, true)}</div>`;
+  $("#list").innerHTML = `<div class="sbar"><span><i class="fa-solid fa-thumbtack" style="color:var(--orange)"></i> Aap ek gaadi dekh rahe hain</span><a href="${BASE}">Saari gaadiyan dekhein →</a></div><div class="sheet">${detailHTML(v, true)}</div>`;
   showPhoto();
-  document.title = `${v.title} ${v.year} — Truck Mandi`;
+  document.title = `${v.title} ${v.year} | Truck Mandi`;
 }
 
 function fillFilters() {
@@ -408,30 +448,30 @@ function detailHTML(v, inline) {
   const info = rows.map(([k, x]) => `<div><small>${k}</small><b>${esc(x)}</b></div>`).join("");
   const thumbs = v.photos.length > 1 ? `<div class="thumbs">${v.photos.map((p, i) => `<img src="${esc(p)}" data-th="${i}" class="${i === 0 ? "on" : ""}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join("")}</div>` : "";
   return `
-    ${inline ? "" : `<button class="x" aria-label="Band karein" data-close>✕</button>`}
+    ${inline ? "" : `<button class="x" aria-label="Band karein" data-close><i class="fa-solid fa-xmark"></i></button>`}
     <div class="gal"><img id="gimg" alt="${esc(v.title)}" referrerpolicy="no-referrer">
       ${v.photos.length > 1 ? `<button class="nav l" data-nav="-1" aria-label="Pichhli photo">‹</button><button class="nav r" data-nav="1" aria-label="Agli photo">›</button>` : ""}
       <div class="dots" id="gdots"></div></div>${thumbs}
     <div class="det">
-      <div style="display:flex;align-items:center;gap:8px"><div class="av">${esc((v.seller || "S").trim().charAt(0).toUpperCase())}</div><b>${esc(v.seller)}</b>${v.verified ? `<span class="state" style="background:#ecfdf5;color:var(--ok)">✔ Verified</span>` : ""}</div>
+      <div style="display:flex;align-items:center;gap:8px"><div class="av">${esc((v.seller || "S").trim().charAt(0).toUpperCase())}</div><b>${esc(v.seller)}</b>${v.verified ? `<span class="state" style="background:#ecfdf5;color:var(--green)"><i class="fa-solid fa-circle-check" style="color:var(--ok)"></i>Verified</span>` : ""}</div>
       <h2>${esc(v.title)}</h2>
-      ${v.locked ? `<button class="btn amber" style="margin:8px 0" data-pay="${esc(v.id)}">🔒 Rate Dekhein</button>` : `<span class="price">${v.price ? inr(v.price) : "Rate puchhein"}</span>`}
+      ${v.locked ? `<button class="btn amber" style="margin:10px 0" data-pay="${esc(v.id)}"><i class="fa-solid fa-lock"></i> Rate Dekhein</button>` : `<span class="price">${v.price ? inr(v.price) : "Rate puchhein"}</span>`}
       <div class="info">${info}</div>
       ${v.desc ? `<p class="desc">${esc(v.desc)}</p>` : ""}
-      ${v.locked ? `<button class="btn full" data-pay="${esc(v.id)}">📞 Call Owner</button>` : `<a class="btn full" href="tel:+91${v.phone}">📞 Call Owner</a>`}
+      ${v.locked ? `<button class="btn full" data-pay="${esc(v.id)}"><i class="fa-solid fa-phone"></i> Call Owner</button>` : `<a class="btn full" href="tel:+91${v.phone}"><i class="fa-solid fa-phone"></i> Call Owner</a>`}
       <div class="shr">
-        <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(shareText(v) + "\n" + shareUrl(v))}">💬 WhatsApp par share</a>
-        <button class="btn ghost" data-copy="${esc(shareUrl(v))}">🔗 Link copy</button>
+        <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(shareText(v) + "\n" + shareUrl(v))}"><i class="fa-brands fa-whatsapp"></i> WhatsApp par share</a>
+        <button class="btn ghost" data-copy="${esc(shareUrl(v))}"><i class="fa-solid fa-link"></i> Link copy</button>
       </div>
-      ${v.verified ? `<div class="box okb">✔ Yeh gaadi Truck Mandi se verified hai.</div>` : `
+      ${v.verified ? `<div class="box okb"><i class="fa-solid fa-circle-check"></i> Yeh gaadi Truck Mandi se verified hai.</div>` : `
       <div class="box sellb">
         <p><b>Seller ho?</b> Verify karayein: gaadi Top par aur Rate + Number sabko live dikhega. Gaadi bikne tak Truck Mandi ka End-to-End support.</p>
-        <a class="btn full" target="_blank" rel="noopener" href="${wa(SUPPORT, vmsg("Seller"))}">✔ Seller Verify Now — ${inr(SELLER_FEE)}</a>
+        <a class="btn full" target="_blank" rel="noopener" href="${wa(SUPPORT, vmsg("Seller"))}">Seller Verify Now: ${inr(SELLER_FEE)}</a>
       </div>
       ${MODE === "free" ? `<div class="box buy">
-        <p><b>Buyer ho?</b> ${inr(BUYER_FEE)} wale plan me:</p>
-        <ul class="bpts"><li>Unlimited gaadi dekh sakte ho</li><li>Gaadi kharidne tak Negotiation, Finance aur Paperwork me support</li><li>₹10,000 tak ka extra discount aur benefit</li></ul>
-        <button class="btn green full" data-pay="${esc(v.id)}">🛡 Buyer Verify Now — ${inr(BUYER_FEE)}</button>
+        <p><b>Buyer ho?</b> ${inr(BUYER_FEE)} wale plan mein:</p>
+        <ul class="bpts"><li>Unlimited gaadi dekh sakte ho</li><li>Gaadi kharidne tak Negotiation, Finance aur Paperwork mein support</li><li>₹10,000 tak ka extra discount aur benefit</li></ul>
+        <button class="btn green full" data-pay="${esc(v.id)}"><i class="fa-solid fa-shield-halved"></i> Buyer Verify Now: ${inr(BUYER_FEE)}</button>
       </div>` : ""}`}
     </div>`;
 }
@@ -453,18 +493,18 @@ function closeModal() { $("#modal").classList.remove("on"); document.body.style.
 function openPay(id) {
   const msg = `Namaste Truck Mandi, mujhe Buyer Verification (${inr(BUYER_FEE)}) karwana hai.${id ? "\nListing no: " + id : ""}\nPayment ka screenshot bhej raha hoon.`;
   $("#psheet").innerHTML = `
-    <button class="x" aria-label="Band karein" data-payclose>✕</button>
+    <button class="x" aria-label="Band karein" data-payclose><i class="fa-solid fa-xmark"></i></button>
     <h2>Buyer Verification</h2>
-    <span class="amt">${inr(BUYER_FEE)} • One Time</span>
+    <span class="amt">${inr(BUYER_FEE)} · One Time</span>
     <ul class="pts">
-      <li>✅ Unlimited gaadi dekh sakte ho</li>
-      <li>✅ Seller se direct baat kar sakte ho</li>
-      <li>✅ Gaadi kharidne tak Negotiation, Finance aur Paperwork me Truck Mandi ka full support</li>
-      <li>✅ ₹10,000 tak ka extra discount aur benefit</li>
+      <li><i class="fa-solid fa-check"></i> Unlimited gaadi dekh sakte ho</li>
+      <li><i class="fa-solid fa-check"></i> Seller se direct baat kar sakte ho</li>
+      <li><i class="fa-solid fa-check"></i> Gaadi kharidne tak Negotiation, Finance aur Paperwork mein Truck Mandi ka full support</li>
+      <li><i class="fa-solid fa-check"></i> ₹10,000 tak ka extra discount aur benefit</li>
     </ul>
     ${PAY_QR ? `<div class="qr"><img src="${PAY_QR}" alt="PhonePe QR - Truck Mandi"><p>QR scan karke ${inr(BUYER_FEE)} pay karein</p></div>` : ""}
-    <a class="btn amber" href="${PAY_UPI}">📲 UPI App se ${inr(BUYER_FEE)} Pay karein</a>
-    <a class="btn green" target="_blank" rel="noopener" href="${wa(SUPPORT, msg)}">💬 Pay karke WhatsApp par bhejein</a>`;
+    <a class="btn" href="${PAY_UPI}"><i class="fa-solid fa-mobile-screen"></i> UPI App se ${inr(BUYER_FEE)} Pay karein</a>
+    <a class="btn wa" target="_blank" rel="noopener" href="${wa(SUPPORT, msg)}"><i class="fa-brands fa-whatsapp"></i> Pay karke WhatsApp par bhejein</a>`;
   $("#pay").classList.add("on"); document.body.style.overflow = "hidden";
 }
 function closePay() { $("#pay").classList.remove("on"); if (!$("#modal").classList.contains("on")) document.body.style.overflow = ""; }
@@ -519,11 +559,11 @@ function showGate(msg) {
   $("#count").textContent = ""; $("#list").className = "";
   $("#list").innerHTML = `<div class="panel">
     <h2>Buyer Access</h2>
-    <p>Verified Buyer Code daalein aur saari gaadiyon ka Rate aur Seller Number dekhein.</p>
+    <p style="color:var(--muted)">Verified Buyer Code daalein aur saari gaadiyon ka Rate aur Seller Number dekhein.</p>
     <input id="code" placeholder="Buyer Code (jaise TM-1234)" autocomplete="off" aria-label="Buyer Code">
     <button class="btn green" id="codeGo">Dekhein</button>
-    ${msg ? `<p style="color:var(--rose);font-weight:700">${esc(msg)}</p>` : ""}
-    <a class="btn amber" target="_blank" rel="noopener" href="${wa(SUPPORT, "Namaste Truck Mandi, mujhe Buyer Verification (" + inr(BUYER_FEE) + ") chahiye.")}">💬 Code nahi hai? WhatsApp karein</a>
+    ${msg ? `<p style="color:#be123c;font-weight:700">${esc(msg)}</p>` : ""}
+    <a class="btn wa" target="_blank" rel="noopener" href="${wa(SUPPORT, "Namaste Truck Mandi, mujhe Buyer Verification (" + inr(BUYER_FEE) + ") chahiye.")}"><i class="fa-brands fa-whatsapp"></i> Code nahi hai? WhatsApp karein</a>
   </div>`;
   const go = () => { const c = $("#code").value.trim(); if (c) unlockWith(c); };
   $("#codeGo").onclick = go;
@@ -554,10 +594,10 @@ async function unlockWith(code) {
     catch (err) {
       LOADED = true;
       if (ALL.length) render();
-      else { $("#list").className = "grid"; $("#list").innerHTML = `<div class="empty">Listings load nahi hui. Internet check karke page dobara kholein.</div>`; }
+      else { $("#list").className = "grid"; $("#list").innerHTML = `<div class="empty"><p>Listings load nahi hui. Internet check karke page dobara kholein.</p></div>`; }
     }
   } else if (!ALL.length) {
-    $("#list").innerHTML = `<div class="empty">Listings load nahi hui.</div>`;
+    $("#list").innerHTML = `<div class="empty"><p>Listings load nahi hui.</p></div>`;
   }
 })();
 </script>
